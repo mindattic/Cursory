@@ -146,7 +146,7 @@ export function createWorldRenderer({ canvas, state }) {
                 const color = s.color || '#D85A30';
                 (s.pieces || []).forEach((p, i) => {
                     const mesh = makeFlatRect(scene, 'shape-' + s.id + '-p' + i, p.halfW * 2, p.halfH * 2, color);
-                    mesh.position = new BABYLON.Vector3(p.localX, 0, -p.localY);
+                    mesh.position = new BABYLON.Vector3(p.localX, 0, p.localY);
                     mesh.parent = root;
                 });
                 const dot = makeFlatDisc(scene, 'shape-' + s.id + '-dot', 4, '#ffffff', 0.4);
