@@ -247,7 +247,10 @@ export function createWorldRenderer({ canvas, state }) {
             (w) => {
                 const geom = new THREE.BufferGeometry();
                 geom.setAttribute('position', new THREE.Float32BufferAttribute(new Float32Array(6), 3));
-                return new THREE.Line(geom, new THREE.LineBasicMaterial({ color: hexToInt(w.color || '#caa472') }));
+                const line = new THREE.Line(geom, new THREE.LineBasicMaterial({ color: hexToInt(w.color || '#caa472') }));
+                // Endpoints move every tick but the bounding sphere is cached from the first frame.
+                line.frustumCulled = false;
+                return line;
             },
             (line, w) => {
                 let ax = w.ax, ay = w.ay, bx = w.bx, by = w.by;
