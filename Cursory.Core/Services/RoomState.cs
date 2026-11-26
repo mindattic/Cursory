@@ -550,19 +550,21 @@ public class RoomState
         foreach (var w in wires.Values)
             if (w.ATerminalId != null && w.BTerminalId != null)
                 edges.Add((w.ATerminalId, w.BTerminalId));
-        var bulbEdge = (bulb.TerminalIds[0], bulb.TerminalIds[1]);
-        var resEdge = (resistor.TerminalIds[0], resistor.TerminalIds[1]);
-        edges.Add(bulbEdge);
-        edges.Add(resEdge);
+        // Excluded by index, not by terminal pair: a wire laid across a component's own
+        // terminals must still short it out rather than vanish with the component's edge.
+        var bulbEdge = edges.Count;
+        edges.Add((bulb.TerminalIds[0], bulb.TerminalIds[1]));
+        var resEdge = edges.Count;
+        edges.Add((resistor.TerminalIds[0], resistor.TerminalIds[1]));
 
-        var connected = CircuitConnected(posT.Id, negT.Id, edges, null);
+        var connected = CircuitConnected(posT.Id, negT.Id, edges, -1);
         var bulbInSeries = connected && !CircuitConnected(posT.Id, negT.Id, edges, bulbEdge);
         var resInSeries = connected && !CircuitConnected(posT.Id, negT.Id, edges, resEdge);
         bulb.Lit = connected && bulbInSeries && resInSeries;
     }
 
     private static bool CircuitConnected(
-        string src, string dst, List<(string A, string B)> edges, (string A, string B)? exclude)
+        string src, string dst, List<(string A, string B)> edges, int excludeIndex)
     {
         var adj = new Dictionary<string, List<string>>();
         void Link(string a, string b)
@@ -570,9 +572,10 @@ public class RoomState
             if (!adj.TryGetValue(a, out var l)) { l = []; adj[a] = l; }
             l.Add(b);
         }
-        foreach (var (a, b) in edges)
+        for (var i = 0; i < edges.Count; i++)
         {
-            if (exclude is { } ex && ((a == ex.A && b == ex.B) || (a == ex.B && b == ex.A))) continue;
+            if (i == excludeIndex) continue;
+            var (a, b) = edges[i];
             Link(a, b);
             Link(b, a);
         }
