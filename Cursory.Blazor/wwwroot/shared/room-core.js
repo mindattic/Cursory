@@ -275,7 +275,6 @@ export async function start(opts, createWorldRenderer) {
     document.addEventListener('contextmenu', onContextMenu);
     document.addEventListener('pointerdown', onDocPointerDown, true);
     window.addEventListener('keydown', onKeyDown);
-    if (els.contextMenu) els.contextMenu.addEventListener('click', onMenuClick);
 
     // Cache the HUD elements once. Hot-path renderers (renderVote/syncLevelDropdown/renderStatus)
     // read from here instead of re-querying the DOM at 30 Hz.
@@ -298,6 +297,8 @@ export async function start(opts, createWorldRenderer) {
         toggleColl:   document.getElementById('room-toggle-collision'),
         toggleRope:   document.getElementById('room-toggle-rope'),
     };
+
+    if (els.contextMenu) els.contextMenu.addEventListener('click', onMenuClick);
 
     // HUD wiring — Reset button + level dropdown + vote overlay.
     const resetBtn = document.getElementById('room-reset-btn');
