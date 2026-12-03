@@ -19,7 +19,7 @@ every player's cursor shares one world, and heavy blocks, shapes and circuits mo
   kit, and is where the recent design work landed (the physical rope tether UC-T33, the tether camera UC-T34). Its
   finish line is in Unity.Cursory's `docs/RELEASE.md` (MS-34).
 - **Published means:** not shipped. The Azure App Service target is stopped and Azure is decommissioned
-  (2026-11-26). The last builds sit at `R:\MindAttic\Apps\Cursory\Debug` and `\Release` (`Cursory.Blazor.exe`).
+  (2026-11-26). The last build is the one flat Release copy in `<Release folder>\Cursory\` (`Cursory.Blazor.exe`).
 - **The natural stopping point:** it has been reached. The web prototype proved the mechanic and seeded the Unity
   port; further work here would maintain a second copy of the same game.
 
@@ -38,7 +38,7 @@ approved automatically.
 ## 6. Current verified state
 - 14 engine-backed levels, three renderers (Canvas2D, Three.js, Babylon.js), cookie sign-in, votes and whistles
   (README). Last bug fixes: CUR-T31 to CUR-T34 (c59b5ce).
-- Shared run menu adopted (a05c145, MAT-T306); Debug and Release builds exist under `R:\MindAttic\Apps\Cursory`.
+- Shared run menu adopted (a05c145, MAT-T306); its one deploy is the flat Release build in `<Release folder>\Cursory` (`/release`).
 - Unity.Cursory's `Tests/Core.Tests` already cover the rules the remaining web test tickets asked for (votes via
   Unity.Multiplayer's votes kit, goals, circuit, grab geometry, solvability), so nothing was re-filed there.
 

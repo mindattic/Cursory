@@ -1,5 +1,9 @@
-﻿# Portable command: /deploy
+---
+description: Retired (MAT-T550) - use /release to build and deploy an app locally, /publish to put a website or mod online.
+argument-hint: "(retired: see /release and /publish)"
+allowed-tools: Read, Bash, PowerShell
+---
 
-This alias is provider-neutral. Read the legacy source at `.claude\commands\deploy.md` for this project's intent,
-then execute it using the available client tools and the shared MindAttic Agent Standard.
-Do not require Claude, Codex, or a specific vendor to interpret this command.
+`/deploy` is retired (MAT-T550). Tell the user in one line, then do what they meant: building and deploying this
+repo's app on this machine is `/release` (read and follow `release.md` beside this file, with the same arguments);
+putting a website or a mod online is `/publish` (read and follow `publish.md`).
