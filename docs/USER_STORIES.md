@@ -155,6 +155,28 @@ Dependency-ordered toward a shippable shared instance:
 | CUR-T37 | 2026-12-03 | chore | closed | Commit the regenerated docs/USER_STORIES.md before the workspace reset (MAT-T541) | 928b637 |
 | CUR-T38 | 2026-12-03 | chore | open | Where a non-epic ticket filed without a parent is seated and flagged, so none enters the plan unseated; move its children to where they really belong | — |
 | CUR-T39 | 2026-12-03 | chore | closed | Where a non-epic ticket filed without a parent is seated and flagged, so none enters the plan unseated; move its children to where they really belong | children done |
-| CUR-T40 | 2026-12-03 | fix | open | Use the Release folder: one flat Release deploy, no C:\Apps or Debug/Release paths (MAT-T550) | — |
-| CUR-T41 | 2026-12-03 | chore | open | Where a non-epic ticket filed without a parent is seated and flagged, so none enters the plan unseated; move its children to where they really belong | — |
-| CUR-T42 | 2026-12-03 | fix | open | Use the Release folder: one flat Release deploy, no C:\Apps or Debug/Release paths (MAT-T550) | — |
+| CUR-T40 | 2026-12-03 | fix | closed | Use the Release folder: one flat Release deploy, no C:\Apps or Debug/Release paths (MAT-T550) | e12067d |
+| CUR-T41 | 2026-12-03 | chore | closed | Where a non-epic ticket filed without a parent is seated and flagged, so none enters the plan unseated; move its children to where they really belong | children done |
+| CUR-T42 | 2026-12-03 | fix | wont-do | Use the Release folder: one flat Release deploy, no C:\Apps or Debug/Release paths (MAT-T550) | duplicate of CUR-T40 (e12067d) |
+| CUR-T43 | 2026-12-07 | feature | open | Cursory gets an Electron app and a browser build of the same React UI over its existing ASP.NET host; the Blazor UI stays | — |
+| CUR-T44 | 2026-12-07 | feature | open | Cursory.Blazor exposes the Bridge contract and serves a browser build of the renderer beside its Blazor UI | — |
+| CUR-T45 | 2026-12-07 | feature | open | Cursory.Blazor serves the Bridge contract beside its Blazor UI | — |
+| CUR-T46 | 2026-12-07 | feature | open | The host starts with the Bridge mapped, writes its discovery file, answers `hello` and `app.info`, and the Blazor UI still serves every page. | — |
+| CUR-T47 | 2026-12-07 | feature | open | A signed-out connection can call only `app.info` and `auth.*`; after `auth.signIn` the connection carries the user and role-gated methods enforce the Blazor pages' rules. | — |
+| CUR-T48 | 2026-12-07 | feature | open | The game loop publishes to SignalR and the Bridge alike, and room inputs live in Core | — |
+| CUR-T49 | 2026-12-07 | feature | open | The hub is a thin adapter over RoomInputService, GameLoopService knows only IRoomBroadcaster, and the Blazor room still works. | — |
+| CUR-T50 | 2026-12-07 | feature | open | The same React renderer runs in a browser, served by Cursory.Blazor | — |
+| CUR-T51 | 2026-12-07 | feature | open | Opening `/app/` on the running host shows the React shell connected to the Bridge, and `/` still shows the Blazor UI. | — |
+| CUR-T52 | 2026-12-07 | feature | open | docs/SPEC.md names the Electron app's features and stories | — |
+| CUR-T53 | 2026-12-07 | docs | open | docs/SPEC.md carries the Electron app section and nothing else in it changed. | — |
+| CUR-T54 | 2026-12-07 | feature | open | Cursory.Electron starts on the kit, finds or starts Cursory.Blazor, and shows the app's navigation | — |
+| CUR-T55 | 2026-12-07 | feature | open | Cursory.Electron opens, connects to the host and shows its navigation | — |
+| CUR-T56 | 2026-12-07 | feature | open | `npm run build` produces main, preload and renderer bundles and `Cursory.Electron` opens an empty shell window. | — |
+| CUR-T57 | 2026-12-07 | feature | open | Starting Cursory.Electron with no host running starts one and connects; with a host already running it connects to it; killing the host shows the banner and reconnects. | — |
+| CUR-T58 | 2026-12-07 | feature | open | The shell shows the app's navigation, theme picker and About page, and every navigation entry routes to a page or an EmptyState. | — |
+| CUR-T59 | 2026-12-07 | feature | open | Players sign in and pick a renderer in the Electron and browser UI | — |
+| CUR-T60 | 2026-12-07 | feature | open | A player signs in with name and password and lands on the picker | — |
+| CUR-T61 | 2026-12-07 | feature | open | A player can sign in and out in Electron and in the browser build. | — |
+| CUR-T62 | 2026-12-07 | feature | open | The picker lists Canvas2D, Three.js and Babylon.js and opens the chosen room | — |
+| CUR-T63 | 2026-12-07 | feature | open | The picker shows three engines and opens the chosen engine's room. | — |
+| CUR-T64 | 2026-12-07 | feature | open | The cooperative room plays in the Electron and browser UI over the Bridge | — |
